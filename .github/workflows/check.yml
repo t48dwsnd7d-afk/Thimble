@@ -1,0 +1,29 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          set -euo pipefail
+          for f in \
+            README.md \
+            CONTRIBUTING.md \
+            book/spread-hazel-pine-tree.md \
+            book/spread-cheer-follow-the-map.md \
+            book/characters.md \
+            book/TODO-missing-pages.md
+          do
+            test -f "$f"
+            echo "ok $f"
+          done
